@@ -1,0 +1,24 @@
+---
+// The shared top of every section page: an eyebrow-style back link, the
+// Instrument Serif h1 (the object's name), and an italic Newsreader subtitle.
+interface Props {
+  /** The object's name, e.g. "the greenhouse". */
+  title: string;
+  /** One italic line. */
+  subtitle?: string;
+  /** Where the back link points (defaults to the garden). */
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  subtitle,
+  backHref = '/',
+  backLabel = '← back to the garden',
+} = Astro.props;
+---
+
+<a class="backlink" href={backHref}>{backLabel}</a>
+<h1>{title}</h1>
+{subtitle && <p class="subtitle">{subtitle}</p>}

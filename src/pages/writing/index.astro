@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title="writing — stephanie's garden"
+  description="Essays, harvested from three pages of longhand most mornings. Nothing here is precious; it can always be regrown."
+>
+  <SectionHeader
+    title="the journal on the bench"
+    subtitle="Harvested from three pages of longhand, most mornings. Nothing here is precious; it can always be regrown."
+  />
+
+  <ul class="entry-list">
+    {
+      posts.map((post) => (
+        <li class="entry">
+          <a class="entry__title" href={`/writing/${post.id}`}>
+            {post.data.stage && (
+              <span
+                class={`dot dot--${post.data.stage}`}
+                title={post.data.stage}
+                aria-hidden="true"
+              />
+            )}
+            <span>{post.data.title}</span>
+          </a>
+          <time class="entry__meta" datetime={post.data.date.toISOString()}>
+            {dateFmt.format(post.data.date)}
+          </time>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="footnote">
+    the dots are a mark for how tended each piece is. seedlings are allowed to be
+    wrong.
+  </p>
+</BaseLayout>

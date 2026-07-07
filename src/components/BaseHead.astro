@@ -1,0 +1,64 @@
+---
+// Per-page <head>: SEO meta, Open Graph / Twitter cards, fonts, favicon.
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Page type for OG; 'article' for essays, else 'website'. */
+  type?: 'website' | 'article';
+  /** Optional publish date for articles (ISO). */
+  publishedTime?: string;
+}
+
+const { title, description, type = 'website', publishedTime } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-default.svg', Astro.site);
+const siteName = "stephanie's garden";
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- favicon: a small line-drawn sprout -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- RSS discovery -->
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${siteName} — writing`}
+  href={new URL('/rss.xml', Astro.site)}
+/>
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:image" content={ogImage} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<meta name="theme-color" content="#ECEEE3" />
+
+<!-- Fonts: preconnect then load Instrument Serif, Newsreader, IBM Plex Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+/>

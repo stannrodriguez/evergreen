@@ -1,0 +1,58 @@
+# The book crate. Add a book by appending an entry below. Each needs a unique
+# `id` (kebab-case), a `shelf` (kept close | argued with | returning to), and a
+# `note` — one opinionated italic sentence. The note is the soul of the page;
+# keep it honest and a little sharp.
+
+- id: gödel-escher-bach
+  title: Gödel, Escher, Bach
+  author: Douglas Hofstadter
+  shelf: kept close
+  note: The book that convinced me a mind might be a pattern that noticed itself; I reread the dialogues when I forget why any of this is interesting.
+
+- id: the-timeless-way-of-building
+  title: The Timeless Way of Building
+  author: Christopher Alexander
+  shelf: kept close
+  note: Ostensibly about architecture, actually the best book on software design I have ever read — it is why this site has hairlines and no shadows.
+
+- id: thinking-in-systems
+  title: Thinking in Systems
+  author: Donella Meadows
+  shelf: kept close
+  note: Taught me that if you want to change a system you find the leverage point, not the loudest lever.
+
+- id: superforecasting
+  title: Superforecasting
+  author: Philip Tetlock
+  shelf: argued with
+  note: Right that calibration is a skill, a little too confident that the world sits still long enough to be scored.
+
+- id: the-alignment-problem
+  title: The Alignment Problem
+  author: Brian Christian
+  shelf: argued with
+  note: The clearest history of the field I have, and I still think it is kinder to the tidy narratives than the actual research deserves.
+
+- id: seeing-like-a-state
+  title: Seeing Like a State
+  author: James C. Scott
+  shelf: argued with
+  note: I nod along for three hundred pages and then want to build the legible system anyway — which is probably his whole point about me.
+
+- id: the-brothers-karamazov
+  title: The Brothers Karamazov
+  author: Fyodor Dostoevsky
+  shelf: returning to
+  note: I go back for the Grand Inquisitor and stay for the argument that a life is decided by what you do with the people at your own table.
+
+- id: gilead
+  title: Gilead
+  author: Marilynne Robinson
+  shelf: returning to
+  note: A book about paying attention so completely that ordinary light becomes almost unbearable; I read it slowly on purpose.
+
+- id: four-quartets
+  title: Four Quartets
+  author: T. S. Eliot
+  shelf: returning to
+  note: The only thing I have found that says what I mean about time and gardens without me having to say it badly first.

@@ -1,0 +1,38 @@
+---
+// The one skeleton every page shares.
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  /** Widen the column for the scene page. */
+  wide?: boolean;
+}
+
+const { title, description, type, publishedTime, wide = false } = Astro.props;
+const wrapClass = wide ? 'wrap wrap--scene' : 'wrap';
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <!-- Swap no-js → js as early as possible so JS-only affordances (and the
+         no-JS scene fallback) resolve without a flash. -->
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+    <BaseHead {title} {description} {type} {publishedTime} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+    <main id="main">
+      <div class={wrapClass}>
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

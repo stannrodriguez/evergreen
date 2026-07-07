@@ -1,0 +1,51 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
+const prose = await getEntry('pages', 'colophon-prose');
+const { Content } = await render(prose!);
+
+// Tending log, newest first.
+const log = (await getCollection('tending')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const dateFmt = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+---
+
+<BaseLayout
+  title="colophon — stephanie's garden"
+  description="How this garden was made: typefaces, the pale-lichen palette, and the tending log."
+>
+  <SectionHeader title={prose!.data.title} subtitle={prose!.data.subtitle} />
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  <section class="tending">
+    <h2>Tending log</h2>
+    <ul class="log">
+      {
+        log.map((entry) => (
+          <li>
+            <span class="log__ver">{entry.data.version}</span>
+            <span class="log__date">{dateFmt.format(entry.data.date)}</span>
+            <span class="log__note">{entry.data.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .tending {
+    margin-top: 3em;
+  }
+</style>

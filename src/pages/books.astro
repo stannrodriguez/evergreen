@@ -1,0 +1,54 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
+const books = await getCollection('books');
+
+// Group by shelf, preserving this deliberate order.
+const shelfOrder = ['kept close', 'argued with', 'returning to'] as const;
+const shelves = shelfOrder
+  .map((shelf) => ({ shelf, items: books.filter((b) => b.data.shelf === shelf) }))
+  .filter((s) => s.items.length > 0);
+
+const interests = await getEntry('pages', 'interests');
+const { Content: Interests } = await render(interests!);
+---
+
+<BaseLayout
+  title="books & interests — stephanie's garden"
+  description="Not everything I've read — everything I'm still in conversation with."
+>
+  <SectionHeader
+    title="the book crate"
+    subtitle="Not everything I've read — everything I'm still in conversation with."
+  />
+
+  {
+    shelves.map((shelf) => (
+      <section class="shelf">
+        <p class="eyebrow shelf__label">{shelf.shelf}</p>
+        {shelf.items.map((b) => (
+          <div class="book">
+            <span class="book__title">{b.data.title}</span>{' '}
+            <span class="book__author">{b.data.author}</span>
+            <p class="book__note">{b.data.note}</p>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+
+  <section class="interests">
+    <h2>Also growing here</h2>
+    <div class="prose">
+      <Interests />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .interests {
+    margin-top: 3.4em;
+  }
+</style>

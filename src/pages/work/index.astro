@@ -1,0 +1,74 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const posts = (await getCollection('work', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// The greenhouse framing + bio come from a single editable MDX file.
+const intro = await getEntry('pages', 'work-intro');
+const { Content: Intro } = await render(intro!);
+
+// Order orgs consistently; only render groups that have entries.
+const orgOrder = ['assembled', 'notion', 'amazon', 'independent'] as const;
+const groups = orgOrder
+  .map((org) => ({ org, items: posts.filter((p) => p.data.org === org) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title="work — stephanie's garden"
+  description="A greenhouse is a system engineered so that living things survive weather they weren't built for. That's roughly my job description."
+>
+  <SectionHeader title="the greenhouse" />
+
+  <div class="prose">
+    <Intro />
+  </div>
+
+  <p class="accent-line">
+    currently: looking for my next team in applied AI / forward-deployed
+    engineering → <a href="/about">say hi</a>
+  </p>
+
+  {
+    groups.map((group) => (
+      <section class="orggroup">
+        <p class="eyebrow">{group.org}</p>
+        <ul class="entry-list">
+          {group.items.map((post) => (
+            <li class="entry entry--stacked">
+              <div class="entry__main">
+                <a class="entry__title" href={`/work/${post.id}`}>
+                  <span>{post.data.title}</span>
+                </a>
+                <p class="entry__summary">{post.data.summary}</p>
+              </div>
+              <span class="pill">{post.data.org}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .orggroup {
+    margin-top: 2.6em;
+  }
+  .entry--stacked {
+    align-items: flex-start;
+  }
+  .entry__main {
+    min-width: 0;
+  }
+  @media (max-width: 640px) {
+    .entry--stacked .pill {
+      order: -1;
+      margin-bottom: 4px;
+    }
+  }
+</style>

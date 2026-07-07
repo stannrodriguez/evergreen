@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
+const about = await getEntry('pages', 'about');
+const { Content } = await render(about!);
+---
+
+<BaseLayout
+  title="about — stephanie's garden"
+  description="Manila, Los Angeles, and home — three distances, in the order I traveled them."
+>
+  <SectionHeader title={about!.data.title} subtitle={about!.data.subtitle} />
+
+  <div class="prose about-prose">
+    <Content />
+  </div>
+</BaseLayout>
+
+<style>
+  .about-prose :global(.contact) {
+    margin: 2.2em 0 1.6em;
+    letter-spacing: 0.04em;
+  }
+  .about-prose :global(.contact a) {
+    color: var(--soft);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .about-prose :global(.contact a:hover) {
+    color: var(--moss);
+    border-color: var(--moss);
+  }
+  /* the closing italic line */
+  .about-prose :global(p:last-child) {
+    font-style: italic;
+    color: var(--soft);
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.4em;
+    margin-top: 1.4em;
+  }
+</style>

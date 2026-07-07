@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={`${project.data.title} — stephanie's garden`}
+  description={project.data.summary}
+  type="article"
+>
+  <article>
+    <a class="backlink" href="/projects">← the seedling tray</a>
+
+    <p class="mono post-meta">
+      <span class={`status status--${project.data.status}`}
+        >{project.data.status}</span
+      >
+    </p>
+
+    <h1>{project.data.title}</h1>
+    <p class="subtitle">{project.data.summary}</p>
+
+    {
+      (project.data.link || project.data.repo) && (
+        <p class="accent-line">
+          {project.data.link && (
+            <a href={project.data.link} rel="noopener">
+              visit the project ↗
+            </a>
+          )}
+          {project.data.link && project.data.repo && ' · '}
+          {project.data.repo && (
+            <a href={project.data.repo} rel="noopener">
+              source ↗
+            </a>
+          )}
+        </p>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-meta {
+    margin-bottom: 18px;
+  }
+</style>

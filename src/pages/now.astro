@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
+const now = await getEntry('pages', 'now');
+const { Content } = await render(now!);
+
+const tended = now!.data.lastTended;
+const tendedStr = tended
+  ? new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(tended)
+  : null;
+---
+
+<BaseLayout
+  title="now — stephanie's garden"
+  description="What Stephanie is building, working toward, practicing, and reading this season."
+>
+  <SectionHeader title="the slate marker" subtitle={now!.data.subtitle} />
+
+  {
+    tendedStr && (
+      <p class="mono nowdate">planted this season · rewritten {tendedStr}</p>
+    )
+  }
+
+  <div class="prose">
+    <Content />
+  </div>
+</BaseLayout>
+
+<style>
+  .nowdate {
+    color: var(--faint);
+    margin-bottom: 2em;
+    letter-spacing: 0.03em;
+  }
+</style>

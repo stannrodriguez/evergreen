@@ -1,0 +1,31 @@
+---
+// Site footer. Renders the plain-text nav on every page (SEO + a11y) and a
+// one-line colophon link. This is the always-available way to navigate the
+// site — the garden scene is progressive enhancement on top of it.
+const sections = [
+  { href: '/writing', label: 'writing' },
+  { href: '/work', label: 'work' },
+  { href: '/projects', label: 'projects' },
+  { href: '/books', label: 'books' },
+  { href: '/about', label: 'about' },
+  { href: '/now', label: 'now' },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footnav" aria-label="Sections">
+      {
+        sections.map((s, i) => (
+          <>
+            {i > 0 && <span class="footnav__sep" aria-hidden="true">·</span>}
+            <a href={s.href}>{s.label}</a>
+          </>
+        ))
+      }
+    </nav>
+    <p class="footer-colophon">
+      drawn in single ink strokes · <a href="/colophon">colophon &amp; tending log</a>
+    </p>
+  </div>
+</footer>

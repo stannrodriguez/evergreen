@@ -1,0 +1,8 @@
+# The tending log — this site's changelog, in garden vocabulary. Newest last;
+# the page renders it reverse-chronological. Add an entry when something ships.
+# Use "tended / planted / harvested" language, never "updated / published".
+
+- id: v1-0-0
+  version: v1.0.0
+  date: 2026-07-07
+  note: broke ground — planted the garden, drew the scene, sowed the first essays.

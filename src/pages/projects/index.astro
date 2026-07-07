@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0)
+);
+---
+
+<BaseLayout
+  title="projects — stephanie's garden"
+  description="Side projects, raised deliberately and planted out when ready."
+>
+  <SectionHeader
+    title="the seedling tray"
+    subtitle="Raised deliberately, planted out when ready."
+  />
+
+  <ul class="entry-list">
+    {
+      projects.map((p) => {
+        // Prefer an external link if there's no prose page worth showing;
+        // otherwise link to the full MDX page.
+        const href = `/projects/${p.id}`;
+        return (
+          <li class="entry entry--stacked">
+            <div class="entry__main">
+              <a class="entry__title" href={href}>
+                <span>{p.data.title}</span>
+              </a>
+              <p class="entry__summary">{p.data.summary}</p>
+              {(p.data.link || p.data.repo) && (
+                <p class="entry__links mono">
+                  {p.data.link && (
+                    <a href={p.data.link} rel="noopener">
+                      visit ↗
+                    </a>
+                  )}
+                  {p.data.link && p.data.repo && ' · '}
+                  {p.data.repo && (
+                    <a href={p.data.repo} rel="noopener">
+                      repo ↗
+                    </a>
+                  )}
+                </p>
+              )}
+            </div>
+            <span class={`status status--${p.data.status}`}>{p.data.status}</span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .entry--stacked {
+    align-items: flex-start;
+  }
+  .entry__main {
+    min-width: 0;
+  }
+  .entry__links {
+    margin-top: 5px;
+  }
+  .entry__links a {
+    border: 0;
+  }
+  @media (max-width: 640px) {
+    .entry--stacked .status {
+      order: -1;
+      margin-bottom: 4px;
+    }
+  }
+</style>

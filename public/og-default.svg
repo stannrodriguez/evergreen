@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#ECEEE3"/>
+  <g fill="none" stroke="#212A20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- sun -->
+    <circle cx="1010" cy="120" r="34" stroke="#B8860B"/>
+    <!-- ground -->
+    <line x1="80" y1="500" x2="1120" y2="500" stroke="#C9CFB6"/>
+    <!-- greenhouse -->
+    <rect x="200" y="360" width="150" height="130" fill="#DDE6E0" fill-opacity="0.5"/>
+    <path d="M200 360 l75 -48 l75 48 Z" fill="#DDE6E0" fill-opacity="0.5"/>
+    <!-- sprout -->
+    <path d="M560 490 V430" stroke="#47694B"/>
+    <path d="M560 452 q-24 -4 -30 -26 q22 -3 30 20" stroke="#47694B"/>
+    <path d="M560 442 q20 -4 26 -22 q-20 -3 -26 16" stroke="#47694B"/>
+  </g>
+  <text x="80" y="200" font-family="Georgia, serif" font-size="86" fill="#212A20">stephanie's garden</text>
+  <text x="82" y="255" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#5B6551">a mind, kept clean and planted for abundance</text>
+</svg>

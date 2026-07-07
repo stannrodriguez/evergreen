@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, all: posts },
+  }));
+}
+
+const { post, all } = Astro.props;
+const { Content } = await render(post);
+
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+// Resolve related slugs → titles for the closing "grew next to" line.
+const related = (post.data.related ?? [])
+  .map((slug) => all.find((p) => p.id === slug))
+  .filter((p): p is (typeof all)[number] => Boolean(p));
+---
+
+<BaseLayout
+  title={`${post.data.title} — stephanie's garden`}
+  description={post.data.subtitle}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+>
+  <article>
+    <a class="backlink" href="/writing">← the journal</a>
+
+    <p class="mono post-meta">
+      <time datetime={post.data.date.toISOString()}>
+        {dateFmt.format(post.data.date)}
+      </time>
+      {
+        post.data.stage && (
+          <>
+            <span class="post-meta__sep">·</span>
+            <span class={`dot dot--${post.data.stage}`} aria-hidden="true" />
+            <span>{post.data.stage}</span>
+          </>
+        )
+      }
+    </p>
+
+    <h1>{post.data.title}</h1>
+    <p class="subtitle">{post.data.subtitle}</p>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      related.length > 0 && (
+        <p class="related">
+          This one grew next to{' '}
+          {related.map((r, i) => (
+            <>
+              <a href={`/writing/${r.id}`}><em>{r.data.title}</em></a>{i < related.length - 2 ? ', ' : i === related.length - 2 ? ' and ' : '.'}
+            </>
+          ))}
+        </p>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-transform: lowercase;
+  }
+  .post-meta__sep {
+    color: var(--hairline);
+  }
+  .related {
+    margin-top: 2.6em;
+    padding-top: 1.4em;
+    border-top: 1px solid var(--hairline);
+    color: var(--soft);
+    font-style: italic;
+  }
+</style>

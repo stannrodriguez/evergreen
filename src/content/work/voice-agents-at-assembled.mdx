@@ -1,0 +1,30 @@
+---
+title: 'Building voice agents for enterprise support at Assembled'
+date: 2026-06-01
+org: assembled
+summary: 'Shipping LLM voice agents that hold up under real support traffic — latency, tool-calls, and the long tail of "the customer said what?"'
+---
+
+{/* <!-- PLACEHOLDER: Stephanie to replace --> */}
+
+A greenhouse is a system engineered so that living things survive weather they
+weren't built for. Enterprise support is weather.
+
+At Assembled I work on voice agents — LLM systems that answer support calls,
+call tools mid-conversation, and hand off cleanly when they're out of their
+depth. The interesting engineering isn't the happy path. It's the long tail:
+the customer who interrupts, the tool that times out, the accent the ASR wasn't
+trained on, the moment the model is confidently wrong and needs to be caught
+before it tells someone the wrong refund policy.
+
+A few things I've learned building here:
+
+- **Latency is a product feature, not an infra metric.** A half-second of dead
+  air on a phone call reads as incompetence. The whole architecture bends
+  around the response deadline.
+- **Evals are the greenhouse glass.** Without a tight eval loop you're not
+  engineering, you're gardening in a hurricane and hoping.
+- **The handoff is the hard part.** Knowing when *not* to answer is most of the
+  trust.
+
+{/* Expand with a specific case study when ready. */}
